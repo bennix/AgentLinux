@@ -171,6 +171,11 @@ TOOLS = [{"type": "function", "function": {
     "parameters": {"type": "object", "properties": props, "required": list(props),
                    "additionalProperties": False}}}
     for name, desc, props in [
+        ("development_status", tr("Inspect Python, compilers, MySQL, ODBC drivers and configured DSN names"), {}),
+        ("odbc_list_tables", tr("List tables accessible through a locally configured ODBC DSN"),
+         {"dsn": {"type": "string"}}),
+        ("odbc_read_table", tr("Read up to 50 rows from the default MySQL database of a configured DSN"),
+         {"dsn": {"type": "string"}, "table": {"type": "string"}, "limit": {"type": "integer", "minimum": 1, "maximum": 50}}),
         ("list_components", tr("Discover installed apps and system components by stable ID"), {}),
         ("inspect_component", tr("Read system status or inspect an installed app and its launch interface"),
          {"component": {"type": "string"}}),
@@ -240,6 +245,15 @@ def chat(cfg, messages, use_tools):
 
 
 def action(name, args):
+    if name == "development_status" and not args:
+        from development import status
+        return json.dumps(status(), ensure_ascii=False)
+    if name == "odbc_list_tables" and set(args) == {"dsn"}:
+        from development import tables
+        return json.dumps(tables(**args), ensure_ascii=False)
+    if name == "odbc_read_table" and set(args) == {"dsn", "table", "limit"}:
+        from development import read_table
+        return json.dumps(read_table(**args), ensure_ascii=False)
     if name == "create_office_file" and set(args) == {"kind", "text"}:
         from office import create_file
         return str(create_file(**args))

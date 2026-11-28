@@ -46,6 +46,10 @@ def power_readings():
 
 
 def describe(component):
+    if component == "system/development":
+        from development import status
+        return {"component": component, **status(),
+                "actions": ["development_status", "odbc_list_tables", "odbc_read_table"]}
     if component.startswith("system/") and component[7:] in PROBES:
         key = component[7:]
         result = subprocess.run(PROBES[key], text=True, capture_output=True, timeout=8)
@@ -70,5 +74,5 @@ def describe(component):
 
 
 def catalog():
-    return {"system": ["system/" + key for key in sorted(PROBES)],
+    return {"system": ["system/" + key for key in sorted(PROBES.keys() | {"development"})],
             "apps": {"app/" + key: app.get_display_name() for key, app in sorted(entries().items())}}

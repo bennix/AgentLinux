@@ -151,6 +151,36 @@ menu_link() {
 }
 accessories="${XDG_CONFIG_HOME:-$HOME/.config}/wintc/start-menu/Accessories"
 mkdir -p "$accessories"
+start_menu=$(dirname "$accessories")
+for utility in odbc mysql python; do
+    entry="/usr/share/applications/agentlinux-$utility.desktop"
+    if [ -f "$entry" ]; then
+        mkdir -p "$start_menu/Development"
+        menu_link "$entry" "$start_menu/Development/${entry##*/}"
+        old="$start_menu/${entry##*/}"
+        if [ "$(readlink "$old")" = "$entry" ]; then
+            unlink "$old"
+        fi
+    fi
+done
+if [ -r /usr/local/share/agentlinux-development/opencut.deb ] ||
+   [ -r /usr/share/applications/opencut-desktop.desktop ]; then
+    mkdir -p "$start_menu/Multimedia" "$assets/menu-launchers"
+    cat > "$assets/menu-launchers/opencut-desktop.desktop" <<'ENTRY'
+[Desktop Entry]
+Type=Application
+Name=OpenCut AI
+Exec=/usr/bin/gtk-launch opencut-desktop
+Icon=opencut-desktop
+Categories=AudioVideo;
+ENTRY
+    for stale in "$start_menu/opencut-desktop.desktop" "$start_menu/Multimedia/opencut-desktop.desktop"; do
+        if [ "$(readlink "$stale")" = /usr/share/applications/opencut-desktop.desktop ]; then
+            unlink "$stale"
+        fi
+    done
+    menu_link "$assets/menu-launchers/opencut-desktop.desktop" "$start_menu/Multimedia/opencut-desktop.desktop"
+fi
 menu_link "$apps/agentlinux-xp-printers.desktop" "$(dirname "$accessories")/agentlinux-xp-printers.desktop"
 # Let GIO launch the installed terminal entry, including the Cage wrapper.
 terminal=/usr/share/applications/mate-terminal.desktop

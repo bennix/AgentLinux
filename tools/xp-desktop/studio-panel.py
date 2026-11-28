@@ -199,22 +199,32 @@ style.load_from_data(b"""
 """)
 Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
+def menu_item(label, icon):
+    item = Gtk.ImageMenuItem(label=label)
+    image = Gtk.Image.new_from_gicon(icon, Gtk.IconSize.MENU)
+    image.set_pixel_size(18)
+    item.set_image(image)
+    item.set_always_show_image(True)
+    return item
+
+
 def launcher(app, label=None):
-    item = Gtk.MenuItem(label=label or app.get_display_name())
+    icon = app.get_icon() or Gio.ThemedIcon.new("application-x-executable-symbolic")
+    item = menu_item(label or app.get_display_name(), icon)
     item.connect("activate", lambda _: launch(app))
     return item
 
 
 APP_GROUPS = (
-    ("办公", "Office", {"Office"}),
-    ("网络与通信", "Internet & Communication", {"Network", "WebBrowser", "Chat", "InstantMessaging", "VideoConference"}),
-    ("影音与图形", "Media & Graphics", {"AudioVideo", "Audio", "Video", "Graphics"}),
-    ("开发", "Development", {"Development"}),
-    ("文件与位置", "Files & Places", {"FileManager"}),
-    ("系统设置", "System Settings", {"Settings", "DesktopSettings", "HardwareSettings"}),
-    ("系统工具", "System Tools", {"System", "TerminalEmulator"}),
-    ("附件", "Accessories", {"Utility", "Education", "Game"}),
-    ("其他应用", "Other Applications", set()),
+    ("办公", "Office", {"Office"}, "x-office-document-symbolic"),
+    ("网络与通信", "Internet & Communication", {"Network", "WebBrowser", "Chat", "InstantMessaging", "VideoConference"}, "network-workgroup-symbolic"),
+    ("影音与图形", "Media & Graphics", {"AudioVideo", "Audio", "Video", "Graphics"}, "applications-multimedia-symbolic"),
+    ("开发", "Development", {"Development"}, "document-edit-symbolic"),
+    ("文件与位置", "Files & Places", {"FileManager"}, "folder-symbolic"),
+    ("系统设置", "System Settings", {"Settings", "DesktopSettings", "HardwareSettings"}, "emblem-system-symbolic"),
+    ("系统工具", "System Tools", {"System", "TerminalEmulator"}, "utilities-terminal-symbolic"),
+    ("附件", "Accessories", {"Utility", "Education", "Game"}, "applications-utilities-symbolic"),
+    ("其他应用", "Other Applications", set(), "view-grid-symbolic"),
 )
 
 PINNED_APPS = (
@@ -260,13 +270,13 @@ def application_menu():
             categories.add("FileManager")
         if desktop.startswith("agentlinux-xp-") and "TerminalEmulator" not in categories:
             categories.add("Settings")
-        index = next((i for i, (_, _, keys) in enumerate(APP_GROUPS) if keys & categories), len(groups) - 1)
+        index = next((i for i, (_, _, keys, _) in enumerate(APP_GROUPS) if keys & categories), len(groups) - 1)
         groups[index].append(app)
 
-    for (zh, en, _), apps in zip(APP_GROUPS, groups):
+    for (zh, en, _, icon), apps in zip(APP_GROUPS, groups):
         if not apps:
             continue
-        category = Gtk.MenuItem(label=tr(zh, en))
+        category = menu_item(tr(zh, en), Gio.ThemedIcon.new(icon))
         submenu = Gtk.Menu()
         for app in apps:
             submenu.append(launcher(app))
@@ -274,7 +284,7 @@ def application_menu():
         menu.append(category)
 
     menu.append(Gtk.SeparatorMenuItem())
-    switch = Gtk.MenuItem(label=tr("切换到 XP 主题", "Switch to XP theme"))
+    switch = menu_item(tr("切换到 XP 主题", "Switch to XP theme"), Gio.ThemedIcon.new("preferences-desktop-theme-symbolic"))
     switch.connect("activate", lambda _: subprocess.Popen(["/usr/local/bin/agentlinux-desktop-theme", "xp"]))
     menu.append(switch)
     menu.show_all()
@@ -283,7 +293,15 @@ def application_menu():
 
 bar = Gtk.Box(spacing=8, margin_start=10, margin_end=10)
 applications = Gtk.MenuButton(label="AgentLinux")
-applications.set_popup(application_menu())
+
+
+def refresh_application_menu(_monitor):
+    applications.set_popup(application_menu())
+
+
+app_monitor = Gio.AppInfoMonitor.get()
+app_monitor.connect("changed", refresh_application_menu)
+refresh_application_menu(app_monitor)
 bar.pack_start(applications, False, False, 0)
 clock = Gtk.Label()
 bar.pack_end(clock, False, False, 6)
@@ -313,9 +331,7 @@ for desktop, zh, en in [
     except TypeError:
         continue
     if app:
-        item = Gtk.MenuItem(label=tr(zh, en))
-        item.connect("activate", lambda _, application=app: launch(application))
-        settings_menu.append(item)
+        settings_menu.append(launcher(app, tr(zh, en)))
 settings_menu.show_all()
 settings.set_popup(settings_menu)
 bar.pack_end(settings, False, False, 0)

@@ -2,6 +2,7 @@
 #include <dlfcn.h>
 #include <garcon/garcon.h>
 #include <gio/gio.h>
+#include <gio/gdesktopappinfo.h>
 #include <gtk/gtk.h>
 #include <wintc/exec/action.h>
 
@@ -20,6 +21,24 @@ GList *garcon_menu_get_elements(GarconMenu *menu)
             elements = g_list_delete_link(elements, item);
     }
     return elements;
+}
+
+/* These entries have explicit folders in AgentLinux's WinTC menu. */
+gboolean g_desktop_app_info_get_nodisplay(GDesktopAppInfo *entry)
+{
+    const gchar *filename = g_desktop_app_info_get_filename(entry);
+    if (g_strcmp0(g_get_prgname(), "wintc-taskband") == 0 && filename &&
+        g_str_has_prefix(filename, "/usr/share/applications/")) {
+        const gchar *id = filename + sizeof("/usr/share/applications/") - 1;
+        if (g_str_equal(id, "opencut-desktop.desktop") ||
+            g_str_equal(id, "agentlinux-odbc.desktop") ||
+            g_str_equal(id, "agentlinux-mysql.desktop") ||
+            g_str_equal(id, "agentlinux-python.desktop"))
+            return TRUE;
+    }
+    typedef gboolean (*GetNoDisplay)(GDesktopAppInfo *);
+    GetNoDisplay original = (GetNoDisplay)dlsym(RTLD_NEXT, "g_desktop_app_info_get_nodisplay");
+    return original(entry);
 }
 
 /* Desktop entries may specify an absolute Icon path. WinTC passes both forms

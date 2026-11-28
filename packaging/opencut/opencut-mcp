@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+: "${OPENCUT_MCP_TOKEN:?Set OPENCUT_MCP_TOKEN to the same secret configured inside OpenCut}"
+export OPENCUT_EDITOR_ORIGIN=http://localhost:3002
+export OPENCUT_MCP_PORT=3008
+exec /usr/local/libexec/agentlinux-opencut-mcp

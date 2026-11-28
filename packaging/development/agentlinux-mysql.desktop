@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MySQL Administration
+Name[zh_CN]=MySQL 管理
+Exec=/usr/local/libexec/agentlinux-development-settings mysql
+Icon=drive-harddisk
+Categories=Development;
+Terminal=false

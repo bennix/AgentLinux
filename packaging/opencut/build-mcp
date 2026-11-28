@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+[ "$#" -eq 2 ] || { echo 'Usage: build-mcp UPSTREAM_CHECKOUT OUTPUT' >&2; exit 2; }
+source=$(cd "$1" && pwd)
+[ "$(git -C "$source" rev-parse HEAD)" = a9d90bcc57102da3ac4588872d1bbcd8ac6f5666 ]
+output="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
+config=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cp "$config/package.json" "$config/bun.lock" "$work/"
+sed '/console.error(`Connection token:/d' "$source/scripts/mcp.ts" > "$work/mcp.ts"
+cd "$work"
+bun install --frozen-lockfile
+bun build ./mcp.ts --compile --target=bun-linux-x64-baseline --outfile "$output"

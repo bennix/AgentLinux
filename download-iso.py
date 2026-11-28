@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 ROOT = "https://github.com/bennix/AgentLinux"
-TAG = "v2026.11.28.4"
+TAG = "v2026.11.29.1"
 
 
 def digest(path):

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+# This intentionally public, read-only account is for the bundled local fixtures.
+systemctl start mysql.service
+mysql --protocol=socket <<'SQL'
+CREATE DATABASE IF NOT EXISTS agentlinux_sample CHARACTER SET utf8mb4;
+CREATE TABLE IF NOT EXISTS agentlinux_sample.projects (
+    id INT PRIMARY KEY, name VARCHAR(80) NOT NULL, status VARCHAR(24) NOT NULL
+);
+INSERT IGNORE INTO agentlinux_sample.projects VALUES
+    (1, 'OpenCut demo', 'ready'), (2, 'ODBC connection check', 'ready');
+CREATE USER IF NOT EXISTS 'agentlinux_demo'@'127.0.0.1' IDENTIFIED BY 'AgentLinux-demo-2026!';
+GRANT SELECT ON agentlinux_sample.* TO 'agentlinux_demo'@'127.0.0.1';
+SQL
+MYSQL_PWD='AgentLinux-demo-2026!' mysql --protocol=TCP --host=127.0.0.1 \
+    --user=agentlinux_demo --batch --skip-column-names agentlinux_sample \
+    --execute='SELECT name FROM projects WHERE id = 1' | grep -Fx 'OpenCut demo'

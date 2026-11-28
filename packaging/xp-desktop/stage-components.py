@@ -10,7 +10,13 @@ parser.add_argument("components", type=Path, help="output of build-click-compone
 parser.add_argument("overlay", type=Path)
 parser.add_argument("--debs", type=Path, default=Path(__file__).resolve().parents[2] / "build/xp/debs",
                     help="directory containing WinTC theme packages")
+parser.add_argument("--development-packages", type=Path,
+                    help="indexed offline APT repository with development and database packages")
+parser.add_argument("--opencut-deb", type=Path, help="official OpenCut AI amd64 desktop package")
+parser.add_argument("--opencut-mcp", type=Path, help="Linux x86-64 OpenCut MCP binary")
 args = parser.parse_args()
+if bool(args.opencut_deb) != bool(args.opencut_mcp) or (args.opencut_deb and not args.development_packages):
+    parser.error("OpenCut requires both artifacts and the offline development repository")
 assets = Path(__file__).resolve().parents[2] / "tools/xp-desktop"
 user_assets = Path("etc/skel/.local/share/agentlinux-xp")
 installer_assets = Path("usr/share/desktop-provision")
@@ -128,9 +134,37 @@ for resource in ("defaults/pref/agentlinux-system-language.js",
     relative = browser / resource
     files.append((assets.parents[1] / "overlay" / relative, relative, 0o644))
 
-for name in ("accessible.py", "backend.py", "components.py", "desktop.py"):
+for name in ("accessible.py", "backend.py", "components.py", "desktop.py", "development.py"):
     relative = Path("usr/local/lib/zenmux") / name
     files.append((assets.parents[1] / "overlay" / relative, relative, 0o755 if name == "desktop.py" else 0o644))
+
+if args.development_packages:
+    package_index = args.development_packages / "Packages.gz"
+    packages = sorted(args.development_packages.glob("*.deb"))
+    if not package_index.is_file() or not packages:
+        parser.error("--development-packages must contain Packages.gz and .deb files")
+    development = Path(__file__).resolve().parents[1] / "development"
+    files.append((development / "settings.py", Path("usr/local/libexec/agentlinux-development-settings"), 0o755))
+    files.append((development / "odbc_wizard.py", Path("usr/local/libexec/odbc_wizard.py"), 0o644))
+    files.append((development / "seed-mysql", Path("usr/local/libexec/agentlinux-seed-mysql"), 0o755))
+    for utility in ("odbc", "mysql", "python"):
+        name = f"agentlinux-{utility}.desktop"
+        files.append((development / name, Path("usr/share/applications") / name, 0o644))
+    files.append((development / "install", Path("usr/local/libexec/agentlinux-install-development"), 0o755))
+    files.append((development / "mysql-local.cnf", Path("etc/mysql/conf.d/99-agentlinux-local.cnf"), 0o644))
+    for suffix in ("service", "timer"):
+        name = f"agentlinux-development.{suffix}"
+        files.append((development / name, Path("etc/systemd/system") / name, 0o644))
+    for package in [package_index, *packages]:
+        files.append((package, Path("usr/local/share/agentlinux-development/packages") / package.name, 0o644))
+
+if args.opencut_deb:
+    opencut = Path(__file__).resolve().parents[1] / "opencut"
+    files.extend([
+        (args.opencut_deb, Path("usr/local/share/agentlinux-development/opencut.deb"), 0o644),
+        (args.opencut_mcp, Path("usr/local/libexec/agentlinux-opencut-mcp"), 0o755),
+        (opencut / "opencut-mcp", Path("usr/local/bin/agentlinux-opencut-mcp"), 0o755),
+    ])
 
 for directory in ("taskbar-zh", "explorer-zh", "shell-zh", "appwiz-zh", "wizard97-zh", "taskmgr-zh", "taskmgr-en"):
     for resource in Path(__file__).with_name(directory).glob("*.ui"):
@@ -232,6 +266,8 @@ links[Path("etc/skel/.local/bin/taskmgr")] = "../share/agentlinux-xp/task-manage
 links[Path("etc/skel/.local/bin/notepad")] = "../share/agentlinux-xp/notepad"
 links[Path("etc/systemd/system/multi-user.target.wants/agentlinux-xp-packages.service")] = "../agentlinux-xp-packages.service"
 links[Path("etc/alternatives/default.plymouth")] = "/" + str(boot_theme / "agentlinux-xp.plymouth")
+if args.development_packages:
+    links[Path("etc/systemd/system/timers.target.wants/agentlinux-development.timer")] = "../agentlinux-development.timer"
 for relative, destination in links.items():
     link = args.overlay / relative
     link.parent.mkdir(parents=True, exist_ok=True)

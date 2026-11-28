@@ -1,0 +1,9 @@
+[Unit]
+Description=Install bundled AgentLinux development and database packages
+After=agentlinux-xp-packages.service
+ConditionPathExists=!/var/lib/agentlinux-development/configured
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/agentlinux-install-development
+TimeoutStartSec=15min

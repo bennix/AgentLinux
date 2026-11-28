@@ -366,6 +366,8 @@ entries = [
     ("显示属性", "Display Properties", "preferences-desktop-display", "agentlinux-xp-display.desktop"),
     ("无线网络连接", "Wireless Network Connection", "network-wireless", "agentlinux-xp-wifi.desktop"),
     ("管理工具", "Administrative Tools", "preferences-system", "agentlinux-xp-admin.desktop"),
+    ("ODBC 数据源", "ODBC Data Sources", "network-server", "agentlinux-odbc.desktop"),
+    ("MySQL 管理", "MySQL Administration", "drive-harddisk", "agentlinux-mysql.desktop"),
     ("网上邻居", "My Network Places", "network-workgroup", "agentlinux-xp-places.desktop"),
     ("共享文件夹", "Shared Folders", "folder-publicshare", "agentlinux-xp-shares.desktop"),
     ("网络连接", "Network Connections", "preferences-system-network", "agentlinux-xp-connections.desktop"),
@@ -388,6 +390,7 @@ categories = [
     ("日期、时间、语言和区域设置", "Date, Time, Language, and Regional Options", ["Date and Time", "Language / 界面语言", "Input Method"], "calendar"),
     ("声音和音频设备", "Sounds and Audio Devices", ["Sounds and Audio Devices"], "volume_on"),
     ("辅助功能选项", "Accessibility Options", ["Accessibility Options"], "accessibility"),
+    ("数据库管理", "Database Administration", ["ODBC Data Sources", "MySQL Administration"], "settings"),
     ("性能和维护", "Performance and Maintenance", ["System", "Power Options", "Administrative Tools", "Task Manager", "System Settings"], "settings"),
 ]
 by_name = {entry[1]: entry for entry in entries}

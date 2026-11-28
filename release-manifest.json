@@ -1,12 +1,12 @@
 {
-  "tag": "v2026.11.28.4",
+  "tag": "v2026.11.29.1",
   "iso": "AgentLinux-24.04.5-desktop-amd64.iso",
-  "sha256": "17c038262c59b98785194fdb978668201ef27b9d22bff1cd0a91a2b0f820da4a",
+  "sha256": "6173fbc7220ca41fa4017e3e33d1424a74b4f4703e1007889ba163defb1cd662",
   "parts": [
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part01",
       "size": 268435456,
-      "sha256": "6231eb959927207623aee34c30e21ddc8efc8f8cca4dd2382bd43687396b93e8"
+      "sha256": "2e64b952854b95ab2227c1120798ec65b66f326afec2442c098525eab63e196b"
     },
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part02",
@@ -151,22 +151,27 @@
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part30",
       "size": 268435456,
-      "sha256": "996ed416cdbeca3762e0f022ab4aa792a40ee92c33e9387740d981fd907d550a"
+      "sha256": "2d39bc8fd65d0f2623983be3cc6a4b3a6b5660e84174682347dc4d4ef6f57266"
     },
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part31",
       "size": 268435456,
-      "sha256": "3e142498bee915d2956ad30ac44ef48b9ffbf929e00c8082a96d2620869aa34d"
+      "sha256": "2f98cd486bb818ee2acee9a30b0c1009d578b7a9b06a3a33bc6e22692acbb7be"
     },
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part32",
       "size": 268435456,
-      "sha256": "909fbbc1b9d3c79045dfe243b8a453aa07190b03ee17a934450f3bf0aff5ebc4"
+      "sha256": "6c045405638132aca4ca1f8586da7a2817647e09c9bbfdbefa6827e49d8f92c5"
     },
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part33",
-      "size": 191954944,
-      "sha256": "5ce166573b81ca6582132274171765ef53c7bb321b59683cf3c4a282dabbba39"
+      "size": 268435456,
+      "sha256": "04c38b5ee5b40073667d76097b7ac1da16b1f550aaa179da731c099b8d08bed5"
+    },
+    {
+      "name": "AgentLinux-24.04.5-desktop-amd64.iso.part34",
+      "size": 260505600,
+      "sha256": "ccf58c0838cf8d48a0740e709fa0fc136bd23eb8444ebfd673681ab5dbeee15f"
     }
   ]
 }

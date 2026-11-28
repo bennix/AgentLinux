@@ -1,0 +1,9 @@
+[Unit]
+Description=Start offline development environment setup
+
+[Timer]
+OnBootSec=35s
+Unit=agentlinux-development.service
+
+[Install]
+WantedBy=timers.target
