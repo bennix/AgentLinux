@@ -31,8 +31,8 @@ def checksum(path, algorithm):
 def run(*args):
     subprocess.run(args, check=True)
 
-if checksum(args.deb, "sha256") != "30522732743fe43ea56b4e0f603ea35dd0f5551467269e6b8c71ffe09e5314c8":
-    raise SystemExit("Unexpected ZenOffice package checksum (expected upstream v0.6.108 amd64)")
+if checksum(args.deb, "sha256") != "46bb31826dfaf555a94521245827784dd28007de6d21e2b6d1feca7a04e6d559":
+    raise SystemExit("Unexpected ZenOffice package checksum (expected upstream v0.6.109 amd64)")
 with tempfile.TemporaryDirectory(dir=args.output.parent) as directory:
     work = Path(directory)
     root = work / "root"

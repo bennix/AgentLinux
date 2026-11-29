@@ -1,12 +1,12 @@
 {
-  "tag": "v2026.11.29.1",
+  "tag": "v2026.11.29.2",
   "iso": "AgentLinux-24.04.5-desktop-amd64.iso",
-  "sha256": "6173fbc7220ca41fa4017e3e33d1424a74b4f4703e1007889ba163defb1cd662",
+  "sha256": "758d42bf4debab6dec39c12759ff4c14773ffb3b0728b2f8513abda2ff9042eb",
   "parts": [
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part01",
       "size": 268435456,
-      "sha256": "2e64b952854b95ab2227c1120798ec65b66f326afec2442c098525eab63e196b"
+      "sha256": "c19a838cfe22a4710f1bd7864d174b8085b252be0795b36df2cbbcb72c168c86"
     },
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part02",
@@ -151,27 +151,27 @@
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part30",
       "size": 268435456,
-      "sha256": "2d39bc8fd65d0f2623983be3cc6a4b3a6b5660e84174682347dc4d4ef6f57266"
+      "sha256": "b16d91555a1b3575e46f93966b28059cc72f79ab42c0ef659513e1e4a6043baf"
     },
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part31",
       "size": 268435456,
-      "sha256": "2f98cd486bb818ee2acee9a30b0c1009d578b7a9b06a3a33bc6e22692acbb7be"
+      "sha256": "1dbcb0b946b2414df373a2f8919fb6cabd4fde953972438ac38dc48a8501055f"
     },
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part32",
       "size": 268435456,
-      "sha256": "6c045405638132aca4ca1f8586da7a2817647e09c9bbfdbefa6827e49d8f92c5"
+      "sha256": "e352e127ddfcf85266ab3f6d308ec0ae52cbce7c7771b871f2261b4c20adc3a0"
     },
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part33",
       "size": 268435456,
-      "sha256": "04c38b5ee5b40073667d76097b7ac1da16b1f550aaa179da731c099b8d08bed5"
+      "sha256": "d18872c695be128358377e7658935d8c42719a8051b32b3767cdaf15c6a6ba9a"
     },
     {
       "name": "AgentLinux-24.04.5-desktop-amd64.iso.part34",
-      "size": 260505600,
-      "sha256": "ccf58c0838cf8d48a0740e709fa0fc136bd23eb8444ebfd673681ab5dbeee15f"
+      "size": 260702208,
+      "sha256": "30d3e7e4cf3656c2dbe9787e37e120e1c050ba86cb1dcc0732aed89fbc294220"
     }
   ]
 }
