@@ -2,7 +2,7 @@
 Type=Application
 Name=Python and Development
 Name[zh_CN]=Python 与开发工具
-Exec=/usr/local/libexec/agentlinux-development-settings python
+Exec=/usr/bin/python3 /usr/local/libexec/agentlinux-development-settings python
 Icon=utilities-terminal
 Categories=Development;
 Terminal=false

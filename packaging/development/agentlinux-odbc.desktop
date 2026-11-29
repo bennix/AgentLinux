@@ -2,7 +2,7 @@
 Type=Application
 Name=ODBC Data Sources
 Name[zh_CN]=ODBC 数据源
-Exec=/usr/local/libexec/agentlinux-development-settings odbc
+Exec=/usr/bin/python3 /usr/local/libexec/agentlinux-development-settings odbc
 Icon=network-server
 Categories=Development;
 Terminal=false
