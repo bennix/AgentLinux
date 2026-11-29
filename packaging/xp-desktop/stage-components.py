@@ -134,7 +134,7 @@ for resource in ("defaults/pref/agentlinux-system-language.js",
     relative = browser / resource
     files.append((assets.parents[1] / "overlay" / relative, relative, 0o644))
 
-for name in ("accessible.py", "backend.py", "components.py", "desktop.py", "development.py"):
+for name in ("accessible.py", "backend.py", "components.py", "desktop.py", "development.py", "mysql_workbench.py"):
     relative = Path("usr/local/lib/zenmux") / name
     files.append((assets.parents[1] / "overlay" / relative, relative, 0o755 if name == "desktop.py" else 0o644))
 
@@ -147,7 +147,8 @@ if args.development_packages:
     files.append((development / "settings.py", Path("usr/local/libexec/agentlinux-development-settings"), 0o755))
     files.append((development / "odbc_wizard.py", Path("usr/local/libexec/odbc_wizard.py"), 0o644))
     files.append((development / "seed-mysql", Path("usr/local/libexec/agentlinux-seed-mysql"), 0o755))
-    for utility in ("odbc", "mysql", "python"):
+    files.append((development / "mysql-gui.py", Path("usr/local/libexec/agentlinux-mysql-workbench"), 0o755))
+    for utility in ("odbc", "mysql", "python", "mysql-workbench"):
         name = f"agentlinux-{utility}.desktop"
         files.append((development / name, Path("usr/share/applications") / name, 0o644))
     files.append((development / "install", Path("usr/local/libexec/agentlinux-install-development"), 0o755))

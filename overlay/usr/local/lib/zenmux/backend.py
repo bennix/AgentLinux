@@ -171,6 +171,8 @@ TOOLS = [{"type": "function", "function": {
     "parameters": {"type": "object", "properties": props, "required": list(props),
                    "additionalProperties": False}}}
     for name, desc, props in [
+        ("mysql_query_sample", tr("Run read-only SQL against the bundled local MySQL sample and return up to 200 rows"),
+         {"sql": {"type": "string"}}),
         ("development_status", tr("Inspect Python, compilers, MySQL, ODBC drivers and configured DSN names"), {}),
         ("odbc_list_tables", tr("List tables accessible through a locally configured ODBC DSN"),
          {"dsn": {"type": "string"}}),
@@ -245,6 +247,9 @@ def chat(cfg, messages, use_tools):
 
 
 def action(name, args):
+    if name == "mysql_query_sample" and set(args) == {"sql"}:
+        from mysql_workbench import SAMPLE, query
+        return json.dumps(query(SAMPLE, **args), ensure_ascii=False)
     if name == "development_status" and not args:
         from development import status
         return json.dumps(status(), ensure_ascii=False)

@@ -49,7 +49,7 @@ def describe(component):
     if component == "system/development":
         from development import status
         return {"component": component, **status(),
-                "actions": ["development_status", "odbc_list_tables", "odbc_read_table"]}
+                "actions": ["development_status", "odbc_list_tables", "odbc_read_table", "mysql_query_sample"]}
     if component.startswith("system/") and component[7:] in PROBES:
         key = component[7:]
         result = subprocess.run(PROBES[key], text=True, capture_output=True, timeout=8)

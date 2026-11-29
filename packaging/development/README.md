@@ -32,3 +32,7 @@ ZenCode can use the installed Python interpreter and build tools in a local work
 The Start menu's Development group opens ODBC Data Sources, MySQL Administration, and Python and Development. Database Administration in Control Panel also links to the ODBC and MySQL tools. The ODBC panel shows registered drivers and tests a configured DSN. The MySQL panel shows the service and client versions and opens the local client with an interactive password prompt.
 
 Choose **New Data Source** to create a local DSN. The wizard opens with the loopback MySQL sample settings filled in. **Test Connection** reads the first row from `agentlinux_sample.projects`. A successful test enables saving the DSN. The bundled `agentlinux_demo` account has SELECT access to this sample database only. MySQL also provides a **Test Sample Connection** button, which reads the same row without creating a DSN.
+
+The Python and Development launcher opens the installed ZenCode editor. Use its workspace terminal and Agent to run the project's Python interpreter or virtual environment.
+
+From MySQL Administration, choose **Open SQL Workbench** to browse tables and edit queries in a graphical window. The workbench starts with the local example and also lists configured MySQL-compatible ODBC data sources. It displays up to 200 result rows and accepts read-only SELECT, SHOW, and DESCRIBE statements. The desktop Agent can launch the workbench, query the local sample with `mysql_query_sample`, and use `odbc_list_tables` and `odbc_read_table` for configured data sources.
