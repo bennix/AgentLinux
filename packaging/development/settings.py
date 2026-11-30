@@ -168,7 +168,7 @@ elif mode == "mysql":
     username = Gtk.Entry(text=getpass.getuser())
     username.get_accessible().set_name(tr("MySQL user", "MySQL 用户"))
     box.pack_start(username, False, False, 0)
-    button(tr("Open SQL Workbench", "打开 SQL 工作台"), lambda _: run_command("gtk-launch", "agentlinux-mysql-workbench"))
+    button(tr("Open MySQL Workbench", "打开 MySQL 工作台"), lambda _: run_command("gtk-launch", "agentlinux-mysql-workbench"))
     demo = button(tr("Test Sample Connection", "测试示例连接"), verify_sample)
     client = button(tr("Open MySQL Client", "打开 MySQL 客户端"), lambda _:
                     run_command("mate-terminal", "--", "mysql", "--protocol=TCP", "--host=127.0.0.1",

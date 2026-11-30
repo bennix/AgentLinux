@@ -35,4 +35,12 @@ Choose **New Data Source** to create a local DSN. The wizard opens with the loop
 
 The Python and Development launcher opens the installed ZenCode editor. Use its workspace terminal and Agent to run the project's Python interpreter or virtual environment.
 
-From MySQL Administration, choose **Open SQL Workbench** to browse tables and edit queries in a graphical window. The workbench starts with the local example and also lists configured MySQL-compatible ODBC data sources. It displays up to 200 result rows and accepts read-only SELECT, SHOW, and DESCRIBE statements. The desktop Agent can launch the workbench, query the local sample with `mysql_query_sample`, and use `odbc_list_tables` and `odbc_read_table` for configured data sources.
+From MySQL Administration, choose **Open MySQL Workbench**. The workbench starts with the local example and lists configured MySQL and MariaDB ODBC data sources. Select a database, filter its tables and views, and inspect columns, indexes, and foreign keys. Double-click an object for a quick preview. Query tabs keep their own connection and database. Open or save UTF-8 SQL files and export results as CSV.
+
+**Database AI** runs inside the workbench. Configure its API key, model ID, and Base URL in **AI Settings**. The default endpoint is `https://zenmux.ai/api/v1`. The key stays in the local user settings file with mode `0600`.
+
+Before asking the model, the workbench supplies the object list and detailed schema for the selected object, or up to three objects if nothing is selected. It includes foreign keys in both directions and up to three example rows per contextual object by default. Common credential columns are omitted from sample rows. Uncheck the sample option to share schema without rows. The current SQL and extra samples have separate controls.
+
+Choose **Write SQL**, **Explain SQL**, or **Analyze Data**. AI answers and database results appear in separate tabs. Open an SQL draft in the editor to review and change it, or explicitly run it in the AI panel. Queries are read-only, with at most 200 rows displayed locally. Arbitrary model-issued SQL is scoped to the bundled sample. Other connections use schema and bounded previews for model-tool calls.
+
+The desktop Agent can open the workbench and call `mysql_list_databases`, `mysql_list_objects`, `mysql_describe_object`, and `mysql_query_sample`. Configured data sources remain available through the existing `odbc_list_tables` and `odbc_read_table` tools.

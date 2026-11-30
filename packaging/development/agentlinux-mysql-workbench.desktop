@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=MySQL Workbench
-Name[zh_CN]=MySQL SQL 工作台
+Name[zh_CN]=MySQL 工作台
 Exec=/usr/bin/python3 /usr/local/libexec/agentlinux-mysql-workbench
 Icon=drive-harddisk
 Categories=Development;

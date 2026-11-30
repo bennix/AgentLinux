@@ -44,7 +44,7 @@ Release `v2026.11.27.2` was installed on a blank 48 GiB virtual disk in an x86-6
 
 The shortcut wizard handles paths with spaces and existing filenames. Right-click a connected Wi-Fi network to view its status and TCP/IPv4 properties.
 
-**[完整 ISO 单文件 / Download full ISO](https://huggingface.co/datasets/Bennixzp2024/AgentLinux/resolve/v2026.11.30.1/AgentLinux-24.04.5-desktop-amd64.iso?download=true)** · [SHA-256](https://huggingface.co/datasets/Bennixzp2024/AgentLinux/resolve/v2026.11.30.1/AgentLinux-24.04.5-desktop-amd64.iso.sha256?download=true) · [Hugging Face](https://huggingface.co/datasets/Bennixzp2024/AgentLinux)
+**[完整 ISO 单文件 / Download full ISO](https://huggingface.co/datasets/Bennixzp2024/AgentLinux/resolve/v2026.11.30.2/AgentLinux-24.04.5-desktop-amd64.iso?download=true)** · [SHA-256](https://huggingface.co/datasets/Bennixzp2024/AgentLinux/resolve/v2026.11.30.2/AgentLinux-24.04.5-desktop-amd64.iso.sha256?download=true) · [Hugging Face](https://huggingface.co/datasets/Bennixzp2024/AgentLinux)
 
 
 MyIME 支持用上下方向键选词和 Esc 取消输入。添加打印机向导提供佳能 LBP6030w 官方驱动下载和网络设置指引。Live、简装与标准安装均包含修复。
@@ -67,17 +67,17 @@ ZenOffice 0.6.109 新增 Word 和 Markdown 转 PPT。审阅 AI 大纲后，可�
 
 ZenOffice 0.6.109 adds Word and Markdown to PowerPoint conversion with outline review and editable PPTX export.
 
-从 Python 开发入口打开 ZenCode。MySQL SQL 工作台可浏览表、编辑只读 SQL 和查看结果，桌面 Agent 可打开工作台并查询本机示例库。
+从 Python 开发入口打开 ZenCode。MySQL 工作台支持浏览表结构、编辑 SQL 和以表格查看实际结果。内置数据库 AI，可独立配置 API Key、模型 ID 和 Base URL。AI 默认读取表结构、外键关系和可关闭的样例数据，支持生成、解释、分析和执行只读 SQL。桌面 Agent 可读取表结构并查询本机示例库。
 
-Open ZenCode from the Python development launcher. The MySQL SQL workbench browses tables and displays read-only SQL results. The desktop Agent can open the workbench and query the local sample.
+Open ZenCode from the Python development launcher. MySQL Workbench lets you browse schemas, edit SQL, and view live query results in a grid. Its built-in AI has its own API key, model ID, and base URL settings. It uses schema and foreign-key context with sample rows enabled by default. Generate and explain SQL, analyze data, and run read-only drafts. The desktop agent can inspect schemas and query the local sample database.
 
 修复 XP 开始菜单中 Python 与开发工具、ODBC 数据源、MySQL 管理和 SQL 工作台的启动错误。
 
 Fixes XP Start menu launches for Python and Development, ODBC Data Sources, MySQL Administration, and the SQL workbench.
 
-ISO SHA-256 (v2026.11.30.1)
+ISO SHA-256 (v2026.11.30.2)
 
-`f89ca7ed4e7b246dc00ee93c765580b77ee475c9de5013ccf01600e8e1570743`
+`0385f775ecc270fda593948533467265a533409f8479c0f3002f3ce847712bd5`
 
 | 启动方式 / Boot mode | 用户名 / Username | 密码 / Password |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ ISO SHA-256 (v2026.11.30.1)
 | 预装 SanDisk U 盘 / Preinstalled SanDisk USB | `agent` | `agentfudan` |
 | 自行安装到硬盘 / Installation on your own disk | 安装时创建 / Set during installation | 安装时设置 / Set during installation |
 
-[产品官网（中文）](https://bennix.github.io/AgentLinux/) · [English website](https://bennix.github.io/AgentLinux/en.html) · [下载完整 ISO](https://huggingface.co/datasets/Bennixzp2024/AgentLinux/resolve/v2026.11.30.1/AgentLinux-24.04.5-desktop-amd64.iso?download=true)
+[产品官网（中文）](https://bennix.github.io/AgentLinux/) · [English website](https://bennix.github.io/AgentLinux/en.html) · [下载完整 ISO](https://huggingface.co/datasets/Bennixzp2024/AgentLinux/resolve/v2026.11.30.2/AgentLinux-24.04.5-desktop-amd64.iso?download=true)
 
 基于 Ubuntu Kylin 24.04.5 LTS，适用于 Intel / AMD x86-64 电脑和 x86-64 虚拟机。Apple Silicon 需要使用 x86-64 模拟。将 ISO 挂载到虚拟光驱后启动，可试用中文桌面，也可双击桌面的“安装到硬盘”启动安装器。
 
@@ -136,7 +136,7 @@ unsquashfs -ll xp-standard.squashfs
 
 ## 发布与完整构建层 / Release and complete build layer
 
-[中文产品页](https://bennix.github.io/AgentLinux/) · [English landing page](https://bennix.github.io/AgentLinux/en.html) · [Release](https://github.com/bennix/AgentLinux/releases/tag/v2026.11.30.1)
+[中文产品页](https://bennix.github.io/AgentLinux/) · [English landing page](https://bennix.github.io/AgentLinux/en.html) · [Release](https://github.com/bennix/AgentLinux/releases/tag/v2026.11.30.2)
 
 运行 `python3 download-iso.py` 下载、续传、合并并校验完整 ISO。请为 ISO 预留至少 9 GB 可用空间。Allow at least 9 GB of free space for the ISO. Run the same command from a writable directory to download and verify the complete image. The ISO contains every bundled component. Ordinary Git tracks the integration sources; the release carries the complete filesystem layer, including third-party packages and browser modifications.
 

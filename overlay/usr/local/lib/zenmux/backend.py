@@ -171,6 +171,12 @@ TOOLS = [{"type": "function", "function": {
     "parameters": {"type": "object", "properties": props, "required": list(props),
                    "additionalProperties": False}}}
     for name, desc, props in [
+        ("mysql_list_databases", tr("List databases from a configured MySQL ODBC data source or AgentLinux sample"),
+         {"source": {"type": "string"}}),
+        ("mysql_list_objects", tr("List tables and views in a named MySQL database"),
+         {"source": {"type": "string"}, "database": {"type": "string"}}),
+        ("mysql_describe_object", tr("Inspect columns and indexes for a named MySQL table or view"),
+         {"source": {"type": "string"}, "database": {"type": "string"}, "table": {"type": "string"}}),
         ("mysql_query_sample", tr("Run read-only SQL against the bundled local MySQL sample and return up to 200 rows"),
          {"sql": {"type": "string"}}),
         ("development_status", tr("Inspect Python, compilers, MySQL, ODBC drivers and configured DSN names"), {}),
@@ -222,7 +228,7 @@ def chat(cfg, messages, use_tools):
         raise ValueError(tr('Use direct access for local HTTP endpoints'))
     payload = {"model": profile["model"], "messages": messages}
     if use_tools:
-        payload["tools"] = TOOLS
+        payload["tools"] = TOOLS if use_tools is True else use_tools
     if cfg.get("proxied") and not (cfg.get("data") and cfg.get("node")):
         raise ValueError(tr('Import and select a proxy node first'))
     route = proxy(cfg["data"], cfg["node"]) if cfg.get("proxied") else contextlib.nullcontext()
@@ -247,6 +253,15 @@ def chat(cfg, messages, use_tools):
 
 
 def action(name, args):
+    if name == "mysql_list_databases" and set(args) == {"source"}:
+        from mysql_workbench import databases
+        return json.dumps(databases(**args), ensure_ascii=False)
+    if name == "mysql_list_objects" and set(args) == {"source", "database"}:
+        from mysql_workbench import objects
+        return json.dumps(objects(**args), ensure_ascii=False)
+    if name == "mysql_describe_object" and set(args) == {"source", "database", "table"}:
+        from mysql_workbench import describe
+        return json.dumps(describe(**args), ensure_ascii=False)
     if name == "mysql_query_sample" and set(args) == {"sql"}:
         from mysql_workbench import SAMPLE, query
         return json.dumps(query(SAMPLE, **args), ensure_ascii=False)

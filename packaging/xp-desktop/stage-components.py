@@ -148,6 +148,7 @@ if args.development_packages:
     files.append((development / "odbc_wizard.py", Path("usr/local/libexec/odbc_wizard.py"), 0o644))
     files.append((development / "seed-mysql", Path("usr/local/libexec/agentlinux-seed-mysql"), 0o755))
     files.append((development / "mysql-gui.py", Path("usr/local/libexec/agentlinux-mysql-workbench"), 0o755))
+    files.append((development / "mysql_ai.py", Path("usr/local/libexec/mysql_ai.py"), 0o644))
     for utility in ("odbc", "mysql", "python", "mysql-workbench"):
         name = f"agentlinux-{utility}.desktop"
         files.append((development / name, Path("usr/share/applications") / name, 0o644))
