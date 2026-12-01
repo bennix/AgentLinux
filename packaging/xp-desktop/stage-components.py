@@ -149,7 +149,11 @@ if args.development_packages:
     files.append((development / "seed-mysql", Path("usr/local/libexec/agentlinux-seed-mysql"), 0o755))
     files.append((development / "mysql-gui.py", Path("usr/local/libexec/agentlinux-mysql-workbench"), 0o755))
     files.append((development / "mysql_ai.py", Path("usr/local/libexec/mysql_ai.py"), 0o644))
-    for utility in ("odbc", "mysql", "python", "mysql-workbench"):
+    files.append((development / "borland-workbench.py", Path("usr/local/libexec/agentlinux-borland-workbench"), 0o755))
+    for module in ("borland_ai.py", "borland_debug.py", "borland_terminal.py"):
+        files.append((development / module, Path("usr/local/libexec") / module, 0o644))
+    files.append((development / "agentlinux-borland-workbench.png", Path("usr/share/icons/hicolor/48x48/apps/agentlinux-borland-workbench.png"), 0o644))
+    for utility in ("odbc", "mysql", "python", "mysql-workbench", "borland-workbench"):
         name = f"agentlinux-{utility}.desktop"
         files.append((development / name, Path("usr/share/applications") / name, 0o644))
     files.append((development / "install", Path("usr/local/libexec/agentlinux-install-development"), 0o755))

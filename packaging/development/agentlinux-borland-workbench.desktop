@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=C/C++ Workbench
+Name[zh_CN]=C/C++ 工作台
+Comment=Build Linux C/C++ programs and use Borland Reborn for DOS objects
+Comment[zh_CN]=编译运行 Linux C/C++ 程序，以及使用 Borland Reborn 生成 DOS 目标文件
+Exec=/usr/bin/python3 /usr/local/libexec/agentlinux-borland-workbench
+Icon=agentlinux-borland-workbench
+Categories=Development;IDE;
+Terminal=false
